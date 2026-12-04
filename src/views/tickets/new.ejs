@@ -1,0 +1,48 @@
+<%- include('../partials/portal-start', { title }) %>
+<%
+  // Links a field to its error message for screen readers.
+  const invalid = (name) => (errors[name] ? `aria-invalid="true" aria-describedby="${name}-error"` : '');
+  const selected = (name, value) => (values[name] === value ? 'selected' : '');
+%>
+<% const fieldError = (name) => { if (errors[name]) { %>
+  <p class="field-error" id="<%= name %>-error"><%= errors[name].msg %></p>
+<% } }; %>
+<h1>Raise a ticket</h1>
+<% if (error) { %>
+  <p class="alert alert-error" role="alert"><%= error %></p>
+<% } else if (Object.keys(errors).length) { %>
+  <p class="alert alert-error" role="alert">Please correct the fields below.</p>
+<% } %>
+<form class="panel ticket-form" method="post" action="/tickets" novalidate>
+  <input type="hidden" name="_csrf" value="<%= csrfToken() %>">
+  <input type="hidden" name="submissionKey" value="<%= submissionKey %>">
+
+  <label for="title">Title</label>
+  <input id="title" name="title" required maxlength="160" value="<%= values.title %>" <%- invalid('title') %>>
+  <% fieldError('title'); %>
+
+  <label for="description">Description</label>
+  <textarea id="description" name="description" rows="6" required maxlength="4000" <%- invalid('description') %>><%= values.description %></textarea>
+  <% fieldError('description'); %>
+
+  <label for="category">Category</label>
+  <select id="category" name="category" required <%- invalid('category') %>>
+    <option value="">Choose a category</option>
+    <% for (const [value, label] of Object.entries(categories)) { %>
+      <option value="<%= value %>" <%= selected('category', value) %>><%= label %></option>
+    <% } %>
+  </select>
+  <% fieldError('category'); %>
+
+  <label for="urgency">Urgency</label>
+  <select id="urgency" name="urgency" required <%- invalid('urgency') %>>
+    <option value="">Choose an urgency</option>
+    <% for (const [value, label] of Object.entries(urgencies)) { %>
+      <option value="<%= value %>" <%= selected('urgency', value) %>><%= label %></option>
+    <% } %>
+  </select>
+  <% fieldError('urgency'); %>
+
+  <button class="button" type="submit" data-busy-text="Creating ticket...">Create ticket</button>
+</form>
+<%- include('../partials/portal-end') %>

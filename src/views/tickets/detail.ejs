@@ -1,0 +1,64 @@
+<%- include('../partials/portal-start', { title }) %>
+<p><a href="/tickets">Back to my tickets</a></p>
+<% if (notice) { %><p class="alert alert-success" role="status"><%= notice %></p><% } %>
+<% if (!found) { %>
+  <%- include('../partials/unavailable') %>
+<% } else { const { incident, comments } = found; %>
+  <div class="page-heading">
+    <h1><%= incident.title %></h1>
+    <%- include('../partials/badge', { status: incident.status }) %>
+  </div>
+  <div class="ticket-layout">
+    <div>
+      <section class="panel">
+        <h2>Description</h2>
+        <p class="plain-text"><%= incident.description || 'No description was given.' %></p>
+      </section>
+
+      <section class="panel" id="comments">
+        <h2>Comments</h2>
+        <% if (!comments) { %>
+          <p class="alert alert-error" role="alert">We could not load the comments. Please try again in a few minutes.</p>
+        <% } else if (!comments.length) { %>
+          <p class="muted">No comments yet.</p>
+        <% } else { %>
+          <ol class="timeline">
+            <% for (const comment of comments) { %>
+              <li <% if (comment.isEmployee) { %>class="from-employee"<% } %>>
+                <p class="timeline-author"><%= comment.author %>
+                  <time datetime="<%= comment.createdAt.toISOString() %>"><%= formatDate(comment.createdAt) %></time></p>
+                <p class="plain-text"><%= comment.text %></p>
+              </li>
+            <% } %>
+          </ol>
+        <% } %>
+
+        <% if (error) { %><p class="alert alert-error" id="comment-error" role="alert"><%= error %></p><% } %>
+        <% if (canComment) { %>
+          <form method="post" action="/tickets/<%= incident.id %>/comments">
+            <input type="hidden" name="_csrf" value="<%= csrfToken() %>">
+            <input type="hidden" name="submissionKey" value="<%= submissionKey %>">
+            <label for="comment">Add a comment</label>
+            <textarea id="comment" name="comment" rows="4" required maxlength="2000" <% if (error) { %>aria-describedby="comment-error"<% } %>><%= text %></textarea>
+            <button class="button" type="submit" data-busy-text="Adding comment...">Add comment</button>
+          </form>
+        <% } else { %>
+          <p class="muted">This ticket is closed, so comments cannot be added.</p>
+        <% } %>
+      </section>
+    </div>
+
+    <section class="panel">
+      <h2>Details</h2>
+      <dl class="details">
+        <dt>Number</dt><dd><%= incident.number %></dd>
+        <dt>Category</dt><dd><%= incident.category.label || 'None' %></dd>
+        <dt>Urgency</dt><dd><%= urgencyLabel(incident.urgency) %></dd>
+        <dt>Assigned team</dt><dd><%= incident.assignmentGroup || 'Not assigned yet' %></dd>
+        <dt>Created</dt><dd><time datetime="<%= incident.createdAt.toISOString() %>"><%= formatDate(incident.createdAt) %></time></dd>
+        <dt>Last updated</dt><dd><time datetime="<%= incident.updatedAt.toISOString() %>"><%= formatDate(incident.updatedAt) %></time></dd>
+      </dl>
+    </section>
+  </div>
+<% } %>
+<%- include('../partials/portal-end') %>

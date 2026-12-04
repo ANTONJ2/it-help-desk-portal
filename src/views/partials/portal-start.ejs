@@ -1,0 +1,20 @@
+<%- include('head', { title }) %>
+<body class="portal">
+  <a class="skip-link" href="#content">Skip to content</a>
+  <header class="sidebar">
+    <p class="sidebar-brand">IT Help Desk</p>
+    <nav aria-label="Main">
+      <% for (const [url, label] of [['/dashboard', 'Dashboard'], ['/tickets', 'My tickets'], ['/tickets/new', 'Raise a ticket']]) { %>
+        <a href="<%= url %>" <% if (title === label) { %>aria-current="page"<% } %>><%= label %></a>
+      <% } %>
+    </nav>
+    <div class="account">
+      <p class="account-name"><%= employee.name %></p>
+      <p class="account-email"><%= employee.email %></p>
+      <form method="post" action="/logout">
+        <input type="hidden" name="_csrf" value="<%= csrfToken() %>">
+        <button class="sign-out" type="submit">Sign out</button>
+      </form>
+    </div>
+  </header>
+  <main id="content" class="content" tabindex="-1">

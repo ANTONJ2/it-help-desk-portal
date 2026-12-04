@@ -1,0 +1,44 @@
+{
+  "name": "it-help-desk-portal",
+  "version": "0.7.0",
+  "private": true,
+  "description": "Employee IT Help Desk Portal backed by ServiceNow",
+  "type": "module",
+  "main": "src/server.js",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "start": "node --env-file=.env src/server.js",
+    "dev": "node --env-file=.env --watch src/server.js",
+    "db:setup": "node scripts/setupDatabase.js",
+    "db:migrate": "node --env-file=.env scripts/migrate.js up",
+    "db:rollback": "node --env-file=.env scripts/migrate.js down",
+    "employee:save": "node --env-file=.env scripts/saveEmployee.js",
+    "servicenow:check": "node --env-file=.env scripts/checkServiceNow.js",
+    "servicenow:installer": "node scripts/buildServiceNowInstaller.js",
+    "lint": "eslint .",
+    "test": "node --env-file-if-exists=.env --test --test-concurrency=1 \"tests/unit/**/*.test.js\" \"tests/integration/**/*.test.js\"",
+    "test:live": "node --env-file=.env --test tests/live/servicenow.test.js"
+  },
+  "dependencies": {
+    "bcrypt": "6.0.0",
+    "connect-pg-simple": "10.0.0",
+    "csrf-sync": "4.2.1",
+    "ejs": "7.0.2",
+    "express": "5.3.0",
+    "express-rate-limit": "8.7.5",
+    "express-session": "1.19.0",
+    "express-validator": "7.3.2",
+    "helmet": "8.3.0",
+    "node-pg-migrate": "9.0.1",
+    "pg": "8.23.1",
+    "pino": "10.4.0"
+  },
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "eslint": "10.16.0",
+    "globals": "17.15.0",
+    "supertest": "7.3.2"
+  }
+}

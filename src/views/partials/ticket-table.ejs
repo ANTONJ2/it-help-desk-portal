@@ -1,0 +1,31 @@
+<%# Needs "incidents". When "filters" and "listUrl" are given, headings can be used to sort. %>
+<% const columns = [['number', 'Number'], ['title', 'Title'], [null, 'Category'], ['status', 'Status'],
+  ['urgency', 'Urgency'], [null, 'Assigned team'], ['created', 'Created']]; %>
+<table class="tickets">
+  <thead>
+    <tr>
+      <% for (const [key, label] of columns) {
+        const sorted = locals.filters && filters.sort === key;
+        const ascending = sorted && filters.direction === 'asc'; %>
+        <th scope="col" <% if (sorted) { %>aria-sort="<%= ascending ? 'ascending' : 'descending' %>"<% } %>>
+          <% if (locals.filters && key) { %>
+            <a href="<%= listUrl({ sort: key, direction: ascending ? 'desc' : 'asc', page: 1 }) %>"><%= label %></a>
+          <% } else { %><%= label %><% } %>
+        </th>
+      <% } %>
+    </tr>
+  </thead>
+  <tbody>
+    <% for (const incident of incidents) { %>
+      <tr>
+        <td data-label="Number"><a href="/tickets/<%= incident.id %>"><%= incident.number %></a></td>
+        <td data-label="Title" class="ticket-title"><%= incident.title %></td>
+        <td data-label="Category"><%= incident.category.label || 'None' %></td>
+        <td data-label="Status"><%- include('badge', { status: incident.status }) %></td>
+        <td data-label="Urgency"><%= urgencyLabel(incident.urgency) %></td>
+        <td data-label="Assigned team"><%= incident.assignmentGroup || 'Not assigned yet' %></td>
+        <td data-label="Created"><time datetime="<%= incident.createdAt.toISOString() %>"><%= formatDate(incident.createdAt) %></time></td>
+      </tr>
+    <% } %>
+  </tbody>
+</table>

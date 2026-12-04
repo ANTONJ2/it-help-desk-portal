@@ -1,0 +1,50 @@
+<%- include('../partials/portal-start', { title }) %>
+<div class="page-heading">
+  <h1>My tickets</h1>
+  <a class="button" href="/tickets/new">Raise a ticket</a>
+</div>
+<% if (notice) { %><p class="alert alert-success" role="status"><%= notice %></p><% } %>
+<form class="filters" method="get" action="/tickets" role="search">
+  <div>
+    <label for="search">Search number or title</label>
+    <input id="search" name="search" type="search" maxlength="100" value="<%= filters.search %>">
+  </div>
+  <div>
+    <label for="status">Status</label>
+    <select id="status" name="status">
+      <option value="">All</option>
+      <% for (const [value, label] of Object.entries(statuses)) { %>
+        <option value="<%= value %>" <% if (value === filters.status) { %>selected<% } %>><%= label %></option>
+      <% } %>
+    </select>
+  </div>
+  <input type="hidden" name="sort" value="<%= filters.sort %>">
+  <input type="hidden" name="direction" value="<%= filters.direction %>">
+  <button class="button" type="submit">Apply</button>
+  <% if (filters.search || filters.status) { %><a class="clear" href="/tickets">Clear</a><% } %>
+</form>
+<% if (!found) { %>
+  <%- include('../partials/unavailable') %>
+<% } else if (!searchIsSafe) { %>
+  <p class="alert alert-error" role="alert">Your search contains text that is not allowed, such as ^. Remove it and try again.</p>
+<% } else if (!found.total) { %>
+  <section class="panel">
+    <% if (filters.search || filters.status) { %>
+      <h2>No matching tickets</h2>
+      <p>Try a different search or status.</p>
+    <% } else { %>
+      <h2>No tickets yet</h2>
+      <p>Tickets you raise will appear here.</p>
+    <% } %>
+  </section>
+<% } else { %>
+  <section class="panel">
+    <%- include('../partials/ticket-table', { incidents: found.incidents }) %>
+  </section>
+  <nav class="pagination" aria-label="Pages">
+    <% if (filters.page > 1) { %><a href="<%= listUrl({ page: filters.page - 1 }) %>">Previous</a><% } %>
+    <span>Page <%= filters.page %> of <%= lastPage %> (<%= found.total %> <%= found.total === 1 ? 'ticket' : 'tickets' %>)</span>
+    <% if (filters.page < lastPage) { %><a href="<%= listUrl({ page: filters.page + 1 }) %>">Next</a><% } %>
+  </nav>
+<% } %>
+<%- include('../partials/portal-end') %>

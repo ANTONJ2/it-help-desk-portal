@@ -1,0 +1,320 @@
+{
+  "info": {
+    "name": "IT Help Desk Portal - ServiceNow",
+    "description": "Run the requests in order. Request 1 saves the new incident for the others.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "basic",
+    "basic": [
+      {
+        "key": "username",
+        "value": "{{username}}",
+        "type": "string"
+      },
+      {
+        "key": "password",
+        "value": "{{password}}",
+        "type": "string"
+      }
+    ]
+  },
+  "item": [
+    {
+      "name": "1. Create an incident",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status is 201', () => pm.response.to.have.status(201));",
+              "pm.environment.set('incidentSysId', pm.response.json().result.sys_id);"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/now/table/incident?sysparm_fields=sys_id,number,short_description,category,state,urgency,assignment_group,caller_id,sys_created_on",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "now",
+            "table",
+            "incident"
+          ],
+          "query": [
+            {
+              "key": "sysparm_fields",
+              "value": "sys_id,number,short_description,category,state,urgency,assignment_group,caller_id,sys_created_on"
+            }
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"short_description\": \"[Postman] Safe to delete\",\n  \"description\": \"Created from Postman\",\n  \"category\": \"hardware\",\n  \"urgency\": \"3\",\n  \"caller_id\": \"{{callerSysId}}\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "2. List the employee's incidents",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status is 200', () => pm.response.to.have.status(200));",
+              "pm.test('Every incident belongs to the employee', () => {",
+              "  pm.response.json().result.forEach((row) => pm.expect(row.caller_id.value).to.eql(pm.environment.get('callerSysId')));",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/now/table/incident?sysparm_query=caller_id={{callerSysId}}^ORDERBYDESCsys_created_on&sysparm_fields=sys_id,number,short_description,category,state,urgency,assignment_group,caller_id,sys_created_on&sysparm_display_value=all&sysparm_limit=10&sysparm_offset=0",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "now",
+            "table",
+            "incident"
+          ],
+          "query": [
+            {
+              "key": "sysparm_query",
+              "value": "caller_id={{callerSysId}}^ORDERBYDESCsys_created_on"
+            },
+            {
+              "key": "sysparm_fields",
+              "value": "sys_id,number,short_description,category,state,urgency,assignment_group,caller_id,sys_created_on"
+            },
+            {
+              "key": "sysparm_display_value",
+              "value": "all"
+            },
+            {
+              "key": "sysparm_limit",
+              "value": "10"
+            },
+            {
+              "key": "sysparm_offset",
+              "value": "0"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "3. Read one incident",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status is 200', () => pm.response.to.have.status(200));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/now/table/incident/{{incidentSysId}}?sysparm_fields=sys_id,number,short_description,category,state,urgency,assignment_group,caller_id,sys_created_on&sysparm_display_value=all",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "now",
+            "table",
+            "incident",
+            "{{incidentSysId}}"
+          ],
+          "query": [
+            {
+              "key": "sysparm_fields",
+              "value": "sys_id,number,short_description,category,state,urgency,assignment_group,caller_id,sys_created_on"
+            },
+            {
+              "key": "sysparm_display_value",
+              "value": "all"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "4. Add a comment",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status is 200', () => pm.response.to.have.status(200));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/now/table/incident/{{incidentSysId}}?sysparm_fields=sys_id",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "now",
+            "table",
+            "incident",
+            "{{incidentSysId}}"
+          ],
+          "query": [
+            {
+              "key": "sysparm_fields",
+              "value": "sys_id"
+            }
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"comments\": \"Comment from Postman\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "5. Work notes stay hidden",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status is 200', () => pm.response.to.have.status(200));",
+              "pm.test('Work notes are not returned', () => pm.expect(pm.response.json().result).to.not.have.property('work_notes'));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/now/table/incident/{{incidentSysId}}?sysparm_fields=number,work_notes",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "now",
+            "table",
+            "incident",
+            "{{incidentSysId}}"
+          ],
+          "query": [
+            {
+              "key": "sysparm_fields",
+              "value": "number,work_notes"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "6. Deleting is refused",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Delete is refused', () => pm.expect(pm.response.code).to.be.oneOf([403, 404]));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/now/table/incident/{{incidentSysId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "now",
+            "table",
+            "incident",
+            "{{incidentSysId}}"
+          ],
+          "query": []
+        }
+      }
+    }
+  ]
+}

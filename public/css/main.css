@@ -1,0 +1,550 @@
+:root {
+  --navy: #14294b;
+  --navy-dark: #0c1b34;
+  --text: #1f2937;
+  --muted: #586374;
+  --border: #d5dae2;
+  --background: #f3f5f8;
+  --surface: #ffffff;
+  --focus: #2f6fde;
+  --radius: 8px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--text);
+  font: 1rem/1.5 "Segoe UI", system-ui, sans-serif;
+}
+
+h1 {
+  margin: 0 0 0.75rem;
+  color: var(--navy);
+  font-size: 1.5rem;
+  line-height: 1.25;
+}
+
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.centered {
+  display: grid;
+  min-height: 100vh;
+  padding: 1rem;
+  place-items: center;
+}
+
+.card {
+  width: 100%;
+  max-width: 28rem;
+  padding: 2rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.brand {
+  margin: 0 0 1.5rem;
+  color: var(--navy);
+  font-weight: 600;
+}
+
+.muted {
+  color: var(--muted);
+  font-size: 0.875rem;
+  overflow-wrap: anywhere;
+}
+
+.button {
+  display: inline-block;
+  padding: 0.625rem 1rem;
+  border-radius: var(--radius);
+  background: var(--navy);
+  color: #ffffff;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.button:hover {
+  background: var(--navy-dark);
+}
+
+h2 {
+  margin: 0 0 0.5rem;
+  color: var(--navy);
+  font-size: 1.125rem;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+/* Forms */
+label {
+  display: block;
+  margin-bottom: 0.25rem;
+  font-weight: 600;
+}
+
+input:not([type="hidden"]),
+select,
+textarea {
+  width: 100%;
+  margin-bottom: 1rem;
+  padding: 0.625rem 0.75rem;
+  border: 1px solid #7b8698;
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--text);
+}
+
+button.button {
+  border: 0;
+  cursor: pointer;
+}
+
+.button-wide {
+  width: 100%;
+}
+
+.alert {
+  margin: 0 0 1rem;
+  padding: 0.75rem 1rem;
+  border: 1px solid;
+  border-radius: var(--radius);
+}
+
+.alert-error {
+  border-color: #e3a5a5;
+  background: #fdf0f0;
+  color: #8f1d1d;
+}
+
+.alert-success {
+  border-color: #a3cfb3;
+  background: #eef8f1;
+  color: #1b5731;
+}
+
+.alert-info {
+  border-color: #a9c0e6;
+  background: #eef4fd;
+  color: #1c3f78;
+}
+
+/* Signed-in layout */
+.portal {
+  display: grid;
+  min-height: 100vh;
+  grid-template-columns: 15rem minmax(0, 1fr);
+}
+
+.sidebar {
+  position: sticky;
+  top: 0;
+  display: flex;
+  height: 100vh;
+  flex-direction: column;
+  padding: 1.5rem 1rem;
+  background: var(--navy);
+  color: #ffffff;
+}
+
+.sidebar :focus-visible {
+  outline-color: #ffffff;
+}
+
+.sidebar p {
+  margin: 0;
+}
+
+.sidebar .sidebar-brand {
+  padding: 0 0.75rem 1.5rem;
+  font-size: 1.125rem;
+  font-weight: 600;
+}
+
+.sidebar nav {
+  flex: 1;
+}
+
+.sidebar nav a {
+  display: block;
+  padding: 0.625rem 0.75rem;
+  border-radius: var(--radius);
+  color: #ffffff;
+  text-decoration: none;
+}
+
+.sidebar nav a:hover,
+.sidebar nav a[aria-current="page"] {
+  background: rgb(255 255 255 / 14%);
+}
+
+.account {
+  padding: 0 0.75rem;
+  overflow-wrap: anywhere;
+}
+
+.account-name {
+  font-weight: 600;
+}
+
+.account-email {
+  color: #c9d3e4;
+  font-size: 0.875rem;
+}
+
+.sign-out {
+  margin-top: 0.75rem;
+  padding: 0.375rem 0.75rem;
+  border: 1px solid #8fa0bd;
+  border-radius: var(--radius);
+  background: transparent;
+  color: #ffffff;
+  cursor: pointer;
+}
+
+.sign-out:hover {
+  background: rgb(255 255 255 / 14%);
+}
+
+.content {
+  width: 100%;
+  max-width: 75rem;
+  padding: 2rem;
+}
+
+.content h1 {
+  margin-bottom: 1.25rem;
+}
+
+.panel {
+  padding: 1.5rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.panel p {
+  margin: 0;
+}
+
+.skip-link {
+  position: absolute;
+  z-index: 1;
+  top: -4rem;
+  left: 1rem;
+  padding: 0.5rem 1rem;
+  background: var(--surface);
+  color: var(--navy);
+}
+
+.skip-link:focus {
+  top: 1rem;
+}
+
+/* Tickets */
+.content a:not(.button) {
+  color: #1d4f9e;
+}
+
+.page-heading,
+.panel-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 1.25rem;
+}
+
+.page-heading h1,
+.panel-heading h2 {
+  margin: 0;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+  gap: 1rem;
+  margin: 0 0 1.25rem;
+}
+
+.stats > div {
+  padding: 1rem 1.25rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.stats dt {
+  color: var(--muted);
+}
+
+.stats dd {
+  margin: 0;
+  color: var(--navy);
+  font-size: 2rem;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.tickets {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9375rem;
+}
+
+.tickets th,
+.tickets td {
+  padding: 0.625rem 0.75rem 0.625rem 0;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+  vertical-align: top;
+}
+
+.tickets tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.tickets th {
+  white-space: nowrap;
+}
+
+.tickets [aria-sort="ascending"] a::after {
+  content: " \2191";
+}
+
+.tickets [aria-sort="descending"] a::after {
+  content: " \2193";
+}
+
+.ticket-title {
+  overflow-wrap: anywhere;
+}
+
+.badge {
+  display: inline-block;
+  padding: 0.0625rem 0.5rem;
+  border-radius: 1rem;
+  background: #e6e9ee;
+  color: #3b4554;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.badge-new {
+  background: #dfeafb;
+  color: #1c3f78;
+}
+
+.badge-progress {
+  background: #fdebc8;
+  color: #6b4300;
+}
+
+.badge-hold {
+  background: #eee3f8;
+  color: #55307a;
+}
+
+.badge-resolved {
+  background: #d9f0e0;
+  color: #1b5731;
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+}
+
+.filters > div:first-of-type {
+  flex: 0 1 20rem;
+}
+
+.filters input:not([type="hidden"]),
+.filters select {
+  margin: 0;
+}
+
+.filters .clear {
+  padding: 0.625rem 0;
+}
+
+.pagination {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.ticket-form {
+  max-width: 42rem;
+}
+
+[aria-invalid="true"]:not([type="hidden"]) {
+  border-color: #b42323;
+}
+
+.ticket-form .field-error {
+  margin: -0.75rem 0 1rem;
+  color: #8f1d1d;
+  font-size: 0.875rem;
+}
+
+.button:disabled {
+  opacity: 0.7;
+  cursor: wait;
+}
+
+/* Ticket details */
+.ticket-layout {
+  display: grid;
+  align-items: start;
+  gap: 1.25rem;
+  grid-template-columns: minmax(0, 1fr) 17rem;
+}
+
+.ticket-layout .panel + .panel {
+  margin-top: 1.25rem;
+}
+
+.page-heading h1 {
+  overflow-wrap: anywhere;
+}
+
+.plain-text {
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.details {
+  margin: 0;
+}
+
+.details dt {
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.details dd {
+  margin: 0 0 0.75rem;
+}
+
+.timeline {
+  margin: 0 0 1.5rem;
+  padding: 0;
+  list-style: none;
+}
+
+.timeline li {
+  margin-top: 0.75rem;
+  padding: 0.75rem 1rem;
+  border-radius: var(--radius);
+  background: var(--background);
+}
+
+.timeline .from-employee {
+  background: #eaf1fc;
+}
+
+.timeline-author {
+  font-weight: 600;
+}
+
+.timeline-author time {
+  margin-left: 0.5rem;
+  color: var(--muted);
+  font-size: 0.875rem;
+  font-weight: 400;
+}
+
+#comments form {
+  margin-top: 1rem;
+}
+
+@media (max-width: 60rem) {
+  .ticket-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* On narrow screens, each ticket becomes a small card. */
+@media (max-width: 60rem) {
+  .tickets thead {
+    position: absolute;
+    overflow: hidden;
+    width: 1px;
+    height: 1px;
+    clip-path: inset(50%);
+  }
+
+  .tickets,
+  .tickets tbody,
+  .tickets tr {
+    display: block;
+  }
+
+  .tickets tr {
+    padding: 0.75rem 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .tickets tr:last-child {
+    border-bottom: 0;
+  }
+
+  .tickets td {
+    display: grid;
+    grid-template-columns: 8rem minmax(0, 1fr);
+    padding: 0.125rem 0;
+    border: 0;
+  }
+
+  .tickets td::before {
+    color: var(--muted);
+    content: attr(data-label);
+  }
+
+  .badge {
+    justify-self: start;
+  }
+}
+
+@media (max-width: 45rem) {
+  .portal {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+  }
+
+  .sidebar {
+    position: static;
+    height: auto;
+    gap: 1rem;
+    padding: 1rem;
+  }
+
+  .sidebar .sidebar-brand {
+    padding-bottom: 0;
+  }
+
+  .content {
+    padding: 1.25rem 1rem;
+  }
+}

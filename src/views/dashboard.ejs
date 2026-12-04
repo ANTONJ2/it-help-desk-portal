@@ -1,0 +1,27 @@
+<%- include('partials/portal-start', { title }) %>
+<div class="page-heading">
+  <h1>Hello, <%= employee.name %></h1>
+  <a class="button" href="/tickets/new">Raise a ticket</a>
+</div>
+<% if (!summary) { %>
+  <%- include('partials/unavailable') %>
+<% } else { %>
+  <dl class="stats">
+    <div><dt>Total tickets</dt><dd><%= summary.total %></dd></div>
+    <div><dt>Open</dt><dd><%= summary.open %></dd></div>
+    <div><dt>In progress</dt><dd><%= summary.inProgress %></dd></div>
+    <div><dt>Resolved</dt><dd><%= summary.resolved %></dd></div>
+  </dl>
+  <section class="panel">
+    <div class="panel-heading">
+      <h2>Recent tickets</h2>
+      <% if (summary.recent.length) { %><a href="/tickets">View all</a><% } %>
+    </div>
+    <% if (summary.recent.length) { %>
+      <%- include('partials/ticket-table', { incidents: summary.recent }) %>
+    <% } else { %>
+      <p>You have not raised any tickets yet.</p>
+    <% } %>
+  </section>
+<% } %>
+<%- include('partials/portal-end') %>
